@@ -1,0 +1,99 @@
+# Music Player
+
+A responsive web-based music player built with React and Vite. It includes a song library, playback controls, playlist creation, search, and browser-based playlist persistence.
+
+## Features
+
+- Browse eight built-in songs
+- Play, pause, skip forward, and skip backward
+- Seek through a track and adjust the volume
+- Search for songs while building a playlist
+- Create and delete custom playlists
+- Persist playlists in browser `localStorage`
+- Responsive desktop and mobile layout
+- Client-side navigation for the song library and playlist views
+
+## Tech Stack
+
+- React 19
+- React Router 7
+- Vite 7
+- HTML5 Audio API
+- CSS
+- ESLint
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18 or newer
+- npm
+
+### Installation
+
+```bash
+npm install
+```
+
+### Run the Development Server
+
+```bash
+npm run dev
+```
+
+Open the local URL printed by Vite, usually `http://localhost:5173`.
+
+### Build for Production
+
+```bash
+npm run build
+```
+
+The production files are generated in the `dist` directory.
+
+### Preview the Production Build
+
+```bash
+npm run preview
+```
+
+### Run Lint Checks
+
+```bash
+npm run lint
+```
+
+## Available Routes
+
+| Route | Description |
+| --- | --- |
+| `/` | Displays the complete song library |
+| `/playlists` | Creates, manages, and opens playlists |
+
+## Project Structure
+
+```text
+music-player/
+├── public/
+│   └── songs/          # Built-in WAV audio files
+├── src/
+│   ├── components/     # Player, navigation, song list, and playlist UI
+│   ├── contexts/       # Shared music and playlist state
+│   ├── App.jsx         # Application routes and layout
+│   ├── index.css       # Application styles
+│   └── main.jsx        # React application entry point
+├── index.html
+├── package.json
+└── vite.config.js
+```
+
+## Audio and Playlist Storage
+
+The demo tracks are stored in `public/songs` and are loaded directly by the browser. Playlists are saved under the `musicPlayerPlaylists` key in `localStorage`, so they remain available after refreshing or reopening the app in the same browser.
+
+## Development Notes
+
+- Playback state and playlist actions are managed by `MusicContext`.
+- The current song and playback position are handled by the HTML5 audio element.
+- A new track automatically starts the next track in the library when the current track ends.
+- Playlist names and song selections are maintained entirely in the browser; no backend or account system is required.
