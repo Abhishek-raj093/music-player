@@ -1,7 +1,7 @@
 # 🎵 Music Player
 
 <p align="center">
-  <img src="public/vite.svg" alt="Music Player screenshot" />
+<img src="public/Hero.png" alt="Music Player screenshot" />
 </p>
 
 <div align="center">
