@@ -9,7 +9,7 @@ export const Navbar = () => {
           🎵 Music Player
         </Link>
       </div>
-
+      
       <div className="navbar-links">
         <Link
           to="/"
