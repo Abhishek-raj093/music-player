@@ -17,92 +17,93 @@
 
 ---
 
-## 🌟 Overview
+# 🎵 Music Player
 
-Music Player is a responsive browser-based audio application built with React 19 and Vite 7. It provides a polished listening experience with a built-in eight-track song library, playback controls, playlist management, track searching, and browser-based data persistence.
+## 📖 Overview
 
-The app opens with a featured music player and a complete song list. Select any song to load it into the player, then use the controls to play, pause, seek, change volume, or skip to the previous or next track. The HTML5 Audio API manages playback, while React context maintains the shared playback and playlist state throughout the interface.
+Music Player is a responsive, browser-based audio application built with React and Vite. It provides a simple, polished listening experience with an eight-track built-in library and a persistent playlist system that runs entirely on the client.
 
-The Playlists view allows users to create named playlists, search the available songs, add tracks, open songs from a playlist, and delete playlists. Custom playlist data is saved in the browser's `localStorage`, so playlists remain available after refreshing or reopening the app in the same browser session.
+Users can browse available songs, select tracks, control playback, seek within an audio track, adjust volume, and move between previous or next songs. The app also includes a dedicated playlist view where users can create named playlists, search the song library, add tracks, and delete playlists. Playlist data is stored in the browser with `localStorage`, so custom playlists remain available after a page refresh or browser session.
 
-The project is entirely client-side. It does not require a backend, authentication service, API key, or database. All demonstration audio is stored locally in `public/songs` and is served directly by Vite.
-
-Key features include:
-
-- Eight built-in WAV tracks
-- Play and pause controls
-- Previous and next track navigation
-- Interactive playback progress bar
-- Volume adjustment
-- Automatic advance after a track ends
-- Searchable song list
-- Custom playlist creation
-- Playlist song management
-- Browser persistence with `localStorage`
-- Responsive desktop and mobile layout
-
----
-
-## 📑 Table of Contents
-
-- [Features](#-features)
-- [Tech Stack](#-tech-stack)
-- [Project Structure](#-project-structure)
-- [Getting Started](#-getting-started)
-- [Available Scripts](#-available-scripts)
-- [Available Routes](#-available-routes)
-- [Customization](#-customization)
-- [Deployment](#-deployment)
-
----
+The project does not require a backend or external music service. All demo tracks are served locally from the `public/songs` directory, and playback is handled by the browser's native HTML5 Audio API.
 
 ## ✨ Features
 
-- Browse eight songs in a responsive card grid
-- Select a song to load it into the player
-- Play and pause the current track
-- Move to the previous or next track
-- Seek to a specific point in the track
-- Adjust the playback volume
-- Automatically play the next track when one ends
-- Create named playlists
-- Search songs by title or artist before adding them
-- Prevent duplicate songs from appearing in a playlist search
-- Play tracks directly from a playlist
-- Delete playlists with confirmation
-- Preserve playlists in browser storage
-- Navigate between All Songs and Playlists views
-- Use the interface on desktop, tablet, or mobile screens
-
----
+- Browse eight built-in songs
+- Play, pause, skip forward, and skip backward
+- Seek through a track and adjust the volume
+- Search for songs while building a playlist
+- Create and delete custom playlists
+- Persist playlists in browser `localStorage`
+- Responsive desktop and mobile layout
+- Client-side navigation for the song library and playlist views
 
 ## 🛠️ Tech Stack
 
-- **React 19** - Component-based user interface
-- **React Router 7** - Client-side application routes
-- **JavaScript** - Application behavior and state management
-- **Vite 7** - Development server and production bundler
-- **HTML5 Audio** - Native audio playback and progress events
-- **CSS** - Responsive layouts and player styling
-- **ESLint** - JavaScript and React code quality checks
+- React 19
+- React Router 7
+- Vite 7
+- HTML5 Audio API
+- CSS
+- ESLint
 
----
+## 🚀 Getting Started
+
+### 📋 Prerequisites
+
+- Node.js 18 or newer
+- npm
+
+### 📦 Installation
+
+```bash
+npm install
+```
+
+### ▶️ Run the Development Server
+
+```bash
+npm run dev
+```
+
+Open the local URL printed by Vite, usually `http://localhost:5173`.
+
+### 🏗️ Build for Production
+
+```bash
+npm run build
+```
+
+The production files are generated in the `dist` directory.
+
+### 👀 Preview the Production Build
+
+```bash
+npm run preview
+```
+
+### 🧹 Run Lint Checks
+
+```bash
+npm run lint
+```
+
+## 🔗 Available Routes
+
+| Route | Description |
+| --- | --- |
+| `/` | Displays the complete song library |
+| `/playlists` | Creates, manages, and opens playlists |
 
 ## 📁 Project Structure
 
 ```text
 music-player/
 ├── public/
-│   ├── songs/          # Built-in WAV audio files
-│   └── vite.svg        # Default Vite image
+│   └── songs/          # Built-in WAV audio files
 ├── src/
-│   ├── components/
-│   │   ├── AllSongs.jsx
-│   │   ├── MusicPlayer.jsx
-│   │   ├── Navbar.jsx
-│   │   └── Playlists.jsx
-│   ├── contexts/
-│   │   └── MusicContext.jsx
+│   ├── components/     # Player, navigation, song list, and playlist UI
+│   ├── contexts/       # Shared music and playlist state
 │   ├── App.jsx         # Application routes and layout
 │   ├── index.css       # Application styles
 │   └── main.jsx        # React application entry point
@@ -111,97 +112,13 @@ music-player/
 └── vite.config.js
 ```
 
----
-
-## ⚡ Getting Started
-
-### 📋 Prerequisites
-
-- Node.js 18 or newer
-- npm
-
-### 🔧 Installation
-
-1. Clone the repository:
-
-   ```bash
-   git clone <repository-url>
-   cd music-player
-   ```
-
-2. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-3. Start the development server:
-
-   ```bash
-   npm run dev
-   ```
-
-4. Open the local URL shown by Vite, usually:
-
-   [http://localhost:5173](http://localhost:5173)
-
-No environment variables or external services are required.
-
----
-
-## 📜 Available Scripts
-
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the Vite development server |
-| `npm run build` | Create an optimized production build |
-| `npm run lint` | Run ESLint |
-| `npm run preview` | Preview the production build locally |
-
----
-
-## 🔗 Available Routes
-
-| Route | Description |
-| --- | --- |
-| `/` | Displays the complete song library |
-| `/playlists` | Creates and manages custom playlists |
-
----
-
 ## 💾 Audio and Playlist Storage
 
-The demo tracks are loaded from `public/songs` using URLs such as `/songs/Keep%20You%20Away.wav`. Audio metadata and playback progress are read directly from the browser's audio element.
+The demo tracks are stored in `public/songs` and are loaded directly by the browser. Playlists are saved under the `musicPlayerPlaylists` key in `localStorage`, so they remain available after refreshing or reopening the app in the same browser.
 
-Playlists are saved under the `musicPlayerPlaylists` key in `localStorage` in JSON format. The app restores saved playlists when `MusicProvider` mounts. When no playlists remain, the stored key is removed.
+## 📝 Development Notes
 
----
-
-## 🎨 Customization
-
-- Update the built-in song list in `src/contexts/MusicContext.jsx`.
-- Replace or add tracks in `public/songs/`.
-- Adjust playback controls and progress UI in `src/components/MusicPlayer.jsx`.
-- Modify song cards in `src/components/AllSongs.jsx`.
-- Change playlist behavior in `src/components/Playlists.jsx`.
-- Update shared state and playlist actions in `src/contexts/MusicContext.jsx`.
-- Modify navigation and application routes in `src/components/Navbar.jsx` and `src/App.jsx`.
-- Change colors, layout, and responsive styles in `src/index.css`.
-
----
-
-## 🚀 Deployment
-
-1. Create the optimized production build:
-
-   ```bash
-   npm run build
-   ```
-
-2. Deploy the generated `dist/` directory to Vercel, Netlify, GitHub Pages, or another static host.
-
-Because the app uses client-side routes, configure the hosting service to rewrite unknown routes to `index.html`.
-
----
-
-**Music Player** - Browse, play, and organize your favorite tracks.
+- Playback state and playlist actions are managed by `MusicContext`.
+- The current song and playback position are handled by the HTML5 audio element.
+- A new track automatically starts the next track in the library when the current track ends.
+- Playlist names and song selections are maintained entirely in the browser; no backend or account system is required.
