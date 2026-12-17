@@ -1,6 +1,12 @@
 # 🎵 Music Player
 
-A responsive web-based music player built with React and Vite. It includes a song library, playback controls, playlist creation, search, and browser-based playlist persistence.
+## 📖 Overview
+
+Music Player is a responsive, browser-based audio application built with React and Vite. It provides a simple, polished listening experience with an eight-track built-in library and a persistent playlist system that runs entirely on the client.
+
+Users can browse available songs, select tracks, control playback, seek within an audio track, adjust volume, and move between previous or next songs. The app also includes a dedicated playlist view where users can create named playlists, search the song library, add tracks, and delete playlists. Playlist data is stored in the browser with `localStorage`, so custom playlists remain available after a page refresh or browser session.
+
+The project does not require a backend or external music service. All demo tracks are served locally from the `public/songs` directory, and playback is handled by the browser's native HTML5 Audio API.
 
 ## ✨ Features
 
